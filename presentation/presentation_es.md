@@ -4,7 +4,7 @@
 
 Daniel Salinas · Proyecto integrador · Opción A
 
-Código y notebook completos: [smolGPT_es.ipynb](../smolGPT_es.ipynb) · [README](../README.md)
+Notebook completo, con el código y todos los resultados: [smolGPT_es.ipynb](../smolGPT_es.ipynb)
 
 ---
 
