@@ -138,6 +138,12 @@ Lo mejor de cada experimento, combinado. Es la arquitectura de todos los modelos
 | muestreo | | **top-p 0.9** | la variedad del texto humano sin perder coherencia (Experimento 2) |
 
 Entrenada solo con los cuentos (`stories_only`), llega a **1.690 BPC**, contra 1.703 de la línea base: apenas **−0.8%**.
+
+Así escribe (top-p 0.9, sin elegir semilla; en cursiva, el comienzo que se le dio):
+
+> *El día estaba soleado, eran las doce del día y había un viento fresco.* Llegamos a Montevideo que pudo llamar a
+> aquel cuento, y le hizo cobrar la cabeza de la mesita; algún día, por la calzada de salida, mi abuela no era madre
+> del hijita que le había besado una botella de café…
 Combinar lo mejor de la arquitectura casi no ayuda. ¿Por qué? Las leyes de escalamiento lo explican.
 
 ---
