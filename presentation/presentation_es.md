@@ -47,15 +47,32 @@ Notebook completo, con el código y todos los resultados: [smolGPT_es.ipynb](../
   - AdamW, con warmup y decaimiento coseno;
   - bf16 y recorte de gradiente;
   - dropout y parada temprana.
-- **Línea base:** 6 capas, 8 cabezas, ancho 256 y contexto 256, en total **5.84M de parámetros**.
-  Cada corrida da 5000 pasos de 8192 tokens.
-
-**Línea base: perplejidad de validación 62.3** (62.56 ± 0.23 en 3 semillas, es decir **~0.4% de ruido**).
-Las diferencias menores a ~1% no significan nada.
 
 ---
 
-## 4. Experimento 1: capas, cabezas y contexto
+## 4. La línea base
+
+El modelo de referencia de los experimentos: cada uno cambia **una sola cosa** y se compara contra él.
+
+| | línea base |
+|---|---|
+| arquitectura | estilo GPT-2: 6 capas, 8 cabezas, ancho 256, contexto 256 |
+| detalles | embeddings de posición aprendidos, LayerNorm, MLP estándar |
+| vocabulario | 4096 tokens |
+| parámetros | **5.84M** |
+| datos | solo los 718 cuentos (~1.3M tokens) |
+| entrenamiento | 5000 pasos de 8192 tokens (32 ventanas de 256) |
+| resultado | perplejidad de validación **62.3**, es decir 1.703 BPC |
+
+- Al entrenarla con 3 semillas distintas da 62.56 ± 0.23, es decir **~0.4% de ruido**.
+  Las diferencias menores a ~1% no significan nada.
+- El Experimento 1 cambia capas, cabezas o contexto; el 3, el vocabulario; el 4, RoPE, RMSNorm o SwiGLU.
+- Desde la sección 11 cambian los datos y el tamaño del modelo, así que la referencia pasa a ser `stories_only`:
+  8.4M de parámetros, solo cuentos, 1.690 BPC.
+
+---
+
+## 5. Experimento 1: capas, cabezas y contexto
 
 | barrido | valores | perplejidad de validación |
 |---|---|---|
@@ -71,7 +88,7 @@ Las diferencias menores a ~1% no significan nada.
 
 ---
 
-## 5. Experimento 2: cómo muestrear
+## 6. Experimento 2: cómo muestrear
 
 | método | distinct-2 (variedad) | rep-4 (repetición) |
 |---|---|---|
@@ -88,7 +105,7 @@ Las diferencias menores a ~1% no significan nada.
 
 ---
 
-## 6. Experimento 3: tamaño del vocabulario
+## 7. Experimento 3: tamaño del vocabulario
 
 La perplejidad por token **no se puede comparar entre tokenizadores**. Por eso medimos **bits por carácter (BPC)**.
 
@@ -106,7 +123,7 @@ La perplejidad por token **no se puede comparar entre tokenizadores**. Por eso m
 
 ---
 
-## 7. Leyes de escalamiento: el problema son los datos
+## 8. Leyes de escalamiento: el problema son los datos
 
 - Cómputo de entrenamiento: **C ≈ 6·N·D** (N = parámetros, D = tokens).
 - Chinchilla: lo óptimo son **~20 tokens por parámetro**.
@@ -118,7 +135,7 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 
 ---
 
-## 8. Más datos: preentrenamiento con libros (sección 11)
+## 9. Más datos: preentrenamiento con libros (sección 11)
 
 | modelo | BPC en cuentos | BPC en libros |
 |---|---|---|
@@ -133,7 +150,7 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 
 ---
 
-## 9. Experimento 4: un GPT moderno
+## 10. Experimento 4: un GPT moderno
 
 | variante (5.8M de parámetros) | perplejidad | contra GPT-2 |
 |---|---|---|
@@ -151,7 +168,7 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 
 ---
 
-## 10. Aún más datos y el modelo óptimo de Chinchilla (secciones 13–14)
+## 11. Aún más datos y el modelo óptimo de Chinchilla (secciones 13–14)
 
 | modelo | parámetros | tokens de entrenamiento | BPC en cuentos | BPC en libros |
 |---|---|---|---|---|
@@ -166,7 +183,7 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 
 ---
 
-## 11. El recorrido completo
+## 12. El recorrido completo
 
 ![Todos los modelos](../results/journey.png)
 ![Qué importó](../results/what_mattered.png)
@@ -182,7 +199,7 @@ Los BPC de los cuentos bajaron **18.3%** en total (de 1.690 a 1.381):
 
 ---
 
-## 12. El modelo escribiendo
+## 13. El modelo escribiendo
 
 Mejor modelo (`chinchilla`, temperatura 0.8, top-p 0.9). La semilla fue elegida a mano entre 6 y 8 intentos.
 
@@ -205,7 +222,7 @@ Mismo comienzo, distinto muestreo:
 
 ---
 
-## 13. Conclusiones principales
+## 14. Conclusiones principales
 
 1. **Primero mide el ruido.** Con ~0.4% de ruido entre semillas, una diferencia menor a ~1% no significa nada.
 2. **Compara en bits por carácter**, no en perplejidad por token.
@@ -217,7 +234,7 @@ Mismo comienzo, distinto muestreo:
 
 ---
 
-## 14. Limitaciones y trabajo futuro
+## 15. Limitaciones y trabajo futuro
 
 - La coherencia en textos largos sigue siendo débil: 17M de parámetros es un modelo muy pequeño.
 - Solo hay métricas automáticas (BPC, distinct-n). Falta una evaluación humana.
