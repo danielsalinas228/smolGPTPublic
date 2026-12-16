@@ -193,8 +193,18 @@ Así escribe el modelo con libros + cuentos (mismo comienzo y ajustes que en la 
 ![Ablación moderna](../results/modern_ablation.png)
 
 - **RoPE** es la mayor mejora de arquitectura del proyecto. RMSNorm es neutro y SwiGLU no ayuda a este tamaño.
-- Con RoPE y el corpus grande, **un contexto de 1024 tokens por fin rinde**: 1.494 BPC, contra 1.536 de `finetuned`.
-- RoPE **no extrapola**: el modelo entrenado con 256 tokens se rompe más allá de esa posición.
+
+**¿Y un contexto más largo?** Dejaría al modelo recordar más del cuento. Solo con cuentos empeoraba (el contexto dejaba
+de ayudar a los ~32 tokens). Con los libros lo probamos de nuevo:
+
+| BPC en cuentos · contexto | 256 | 512 | 1024 |
+|---|---|---|---|
+| posiciones aprendidas | 1.536 | 1.534 | 1.544 |
+| **RoPE (moderno)** | 1.509 | 1.500 | **1.494** |
+
+- Con posiciones aprendidas, 1024 no rinde. **Con RoPE, sí: −2.7%** contra 1.536.
+- RoPE codifica la **distancia** entre tokens, no la posición absoluta: lo que aprende cerca le sirve lejos.
+- Pero RoPE **no extrapola**: el modelo entrenado con 256 tokens se rompe más allá de esa posición.
 
 Así escribe el modelo moderno, contexto 1024 (mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla):
 

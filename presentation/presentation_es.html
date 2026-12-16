@@ -441,7 +441,7 @@ blockquote .cut { color: var(--ink-3); }
   <h2>De RoPE, RMSNorm y SwiGLU, solo RoPE rinde a este tamaño</h2>
   <div class="row grow">
     <div class="r">
-      <table>
+      <table class="compact">
         <thead><tr><th>sobre la línea base · solo cuentos</th><th class="num">perplejidad</th><th class="num">vs. GPT-2</th></tr></thead>
         <tbody>
           <tr><td>estilo GPT-2</td><td class="num">62.3</td><td class="num muted">—</td></tr>
@@ -451,15 +451,24 @@ blockquote .cut { color: var(--ink-3); }
           <tr class="best"><td>las tres</td><td class="num">54.1</td><td class="num">−13.2%</td></tr>
         </tbody>
       </table>
-      <ul style="margin-top:28px">
-        <li>Con los libros y RoPE, <strong>un contexto de 1024 por fin rinde</strong>: <span class="num">1.494</span> BPC, contra <span class="num">1.536</span> (−2.7%).</li>
-        <li>Pero RoPE <strong>no extrapola</strong> más allá de la longitud con que se entrenó.</li>
+      <blockquote style="font-size:21px; margin-top:26px"><span class="cut">…había un viento fresco</span> y esplendoroso. Era la tarde que se la movían muy tarde y pasaba en la pizarra de la mesita; con su júbilo, pasaba a la luna…</blockquote>
+      <p class="muted" style="font-size:15px; margin:6px 0 0 32px">Modelo moderno, contexto 1024. Mismo comienzo y ajustes que en la configuración elegida.</p>
+    </div>
+    <div class="r">
+      <h3>¿Y un contexto más largo? Recordaría más del cuento</h3>
+      <p style="font-size:20px">Solo con cuentos, empeoraba. Con los libros lo probamos de nuevo:</p>
+      <table class="compact" style="margin-top:12px">
+        <thead><tr><th>BPC en cuentos · contexto</th><th class="num">256</th><th class="num">512</th><th class="num">1024</th></tr></thead>
+        <tbody>
+          <tr><td>posiciones aprendidas</td><td class="num">1.536</td><td class="num">1.534</td><td class="num delta-bad">1.544</td></tr>
+          <tr class="best"><td>RoPE (moderno)</td><td class="num">1.509</td><td class="num">1.500</td><td class="num">1.494</td></tr>
+        </tbody>
+      </table>
+      <ul style="margin-top:20px">
+        <li style="font-size:21px">Con posiciones aprendidas, 1024 no rinde. <strong>Con RoPE, sí: −2.7%.</strong></li>
+        <li style="font-size:21px">RoPE codifica la <strong>distancia</strong> entre tokens: lo que aprende cerca sirve lejos. Pero no extrapola más allá de lo entrenado.</li>
       </ul>
     </div>
-    <div class="r" style="flex:1.1; align-self:center">
-    <blockquote style="font-size:25px"><span class="cut">…había un viento fresco</span> y esplendoroso. Era la tarde que se la movían muy tarde y pasaba en la pizarra de la mesita; con su júbilo, pasaba a la luna, hasta que la madre estaba loca y gozaba de sus caprichos…</blockquote>
-    <p class="muted" style="font-size:16px; margin:8px 0 0 32px">Mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla.</p>
-  </div>
   </div>
   <div class="next r">La arquitectura dio ~3%; los libros, ~9%. Sigamos agregando datos.</div>
 </section>
