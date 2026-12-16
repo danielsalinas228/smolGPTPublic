@@ -164,8 +164,8 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 | modelo | BPC en cuentos | BPC en libros |
 |---|---|---|
 | `stories_only` (solo cuentos) | 1.690 | 1.937 |
-| `pretrained` (libros + cuentos, 10 pasadas) | 1.543 | 1.575 |
-| **`finetuned`** (+3000 pasos, lr 3e-4) | **1.536** | **1.568** |
+| `pretrained`: entrenado con libros + cuentos (10 pasadas) | 1.543 | 1.575 |
+| **`finetuned`: + segunda pasada suave** (mismos datos, 3000 pasos, lr 3× menor) | **1.536** | **1.568** |
 
 ![Sección 11](../results/final_models.png)
 

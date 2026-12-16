@@ -412,23 +412,23 @@ blockquote .cut { color: var(--ink-3); }
 
 <!-- 9 · Preentrenamiento con libros -->
 <section class="slide">
-  <div class="kicker"><span class="part">Parte 3 ·</span> Más datos · preentrenamiento con libros</div>
+  <div class="kicker"><span class="part">Parte 3 ·</span> Más datos · libros + cuentos</div>
   <h2>Agregar libros: la mayor mejora del proyecto</h2>
   <div class="row r" style="align-items:stretch; margin-bottom:24px">
-    <div style="flex:1.3">
+    <div style="flex:2.3">
       <table class="compact">
         <thead><tr><th>modelo</th><th class="num">BPC cuentos</th><th class="num">BPC libros</th></tr></thead>
         <tbody>
           <tr><td>solo cuentos</td><td class="num">1.690</td><td class="num">1.937</td></tr>
-          <tr><td>preentrenado <span class="muted">(10 pasadas)</span></td><td class="num">1.543</td><td class="num">1.575</td></tr>
-          <tr class="best"><td>+ ajuste fino</td><td class="num">1.536</td><td class="num">1.568</td></tr>
+          <tr><td>entrenado con libros + cuentos <span class="muted">(10 pasadas)</span></td><td class="num">1.543</td><td class="num">1.575</td></tr>
+          <tr class="best"><td>+ segunda pasada suave <span class="muted" style="font-weight:400">(mismos datos, lr 3× menor)</span></td><td class="num">1.536</td><td class="num">1.568</td></tr>
         </tbody>
       </table>
     </div>
     <div class="stat hl"><div class="v">−9.1<small>%</small></div><div class="l">BPC en los cuentos, por agregar ~200 libros</div></div>
     <div class="stat"><div class="v">−0.8<small>%</small></div><div class="l">lo que logró combinar lo mejor de la arquitectura</div></div>
   </div>
-  <div class="fig grow r"><img src="../results/final_models.png" alt="Comparación de los tres modelos: solo cuentos, preentrenado y con ajuste fino"></div>
+  <div class="fig grow r"><img src="../results/final_models.png" alt="Comparación de los tres modelos: solo cuentos, entrenado con libros y cuentos, y con una segunda pasada suave"></div>
   <div class="next r">Con más datos, ¿vale la pena modernizar la arquitectura?</div>
 </section>
 
