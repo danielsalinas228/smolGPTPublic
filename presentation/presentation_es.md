@@ -29,7 +29,6 @@ Notebook completo, con el código y todos los resultados: [smolGPT_es.ipynb](../
 
 - Limpieza: pies de página, codificación, normalización Unicode NFC y deduplicación por huellas.
 - Validación separada **por cuento**, no por fragmento.
-- **Descontaminación** con traslapes de 13 palabras, como en GPT-3: se eliminó un libro que contenía 3 cuentos de validación.
 
 ---
 
