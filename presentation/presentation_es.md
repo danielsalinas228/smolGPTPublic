@@ -221,7 +221,6 @@ Mismo comienzo, distinto muestreo:
 
 - La coherencia en textos largos sigue siendo débil: 17M de parámetros es un modelo muy pequeño.
 - Solo hay métricas automáticas (BPC, distinct-n). Falta una evaluación humana.
-- Una parte de los datos no se puede redistribuir: los libros en PDF y EPUB.
 - Siguientes pasos:
   - más texto literario en español;
   - un modelo de ~50–100M de parámetros;
