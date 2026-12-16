@@ -23,7 +23,7 @@ Notebook completo, con el código y todos los resultados: [smolGPT_es.ipynb](../
 | etapa | corpus | tokens únicos |
 |---|---|---|
 | Experimentos 1–3 | 718 cuentos (Borges, Cortázar, Monterroso, Arreola, Rulfo, Benedetti, …) | ~1.3M |
-| Sección 11 | + ~200 libros en PDF (usados con permiso, con fines educativos) | 12.9M |
+| Sección 11 | + ~200 libros en PDF | 12.9M |
 | Sección 13 | + 718 libros de Project Gutenberg y EPUB de archive.org | 87M |
 | Sección 14 | + 67 mil artículos de Wikipedia en español, filtrados por tema | 212M |
 
@@ -221,7 +221,7 @@ Mismo comienzo, distinto muestreo:
 
 - La coherencia en textos largos sigue siendo débil: 17M de parámetros es un modelo muy pequeño.
 - Solo hay métricas automáticas (BPC, distinct-n). Falta una evaluación humana.
-- Una parte de los datos no se puede redistribuir: los PDF y EPUB se usaron con permiso, solo con fines educativos.
+- Una parte de los datos no se puede redistribuir: los libros en PDF y EPUB.
 - Siguientes pasos:
   - más texto literario en español;
   - un modelo de ~50–100M de parámetros;
