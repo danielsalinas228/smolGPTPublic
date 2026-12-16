@@ -355,6 +355,32 @@ blockquote .cut { color: var(--ink-3); }
   <div class="fig grow r"><img src="../results/exp3_vocab.png" alt="Bits por carácter y perplejidad por token según tamaño de vocabulario"></div>
 </section>
 
+<!-- 7b · Configuración elegida -->
+<section class="slide">
+  <div class="kicker">La configuración elegida</div>
+  <h2>Lo mejor de cada experimento, combinado</h2>
+  <div class="row grow">
+    <div class="r" style="flex:1.5">
+      <table class="compact">
+        <thead><tr><th></th><th class="num">línea base</th><th class="num">elegida</th><th>por qué</th></tr></thead>
+        <tbody>
+          <tr><td><strong>capas</strong></td><td class="num">6</td><td class="num" style="color:var(--accent)"><strong>8</strong></td><td>la profundidad fue lo que más ayudó</td></tr>
+          <tr><td><strong>cabezas</strong></td><td class="num">8</td><td class="num">8</td><td>la mejora se satura en ~8</td></tr>
+          <tr><td><strong>ancho</strong></td><td class="num">256</td><td class="num">256</td><td class="muted">sin cambios</td></tr>
+          <tr><td><strong>contexto</strong></td><td class="num">256</td><td class="num">256</td><td>64 daba un poco mejor, pero con más datos se usará más contexto</td></tr>
+          <tr><td><strong>vocabulario</strong></td><td class="num">4096</td><td class="num" style="color:var(--accent)"><strong>8192</strong></td><td>el menor BPC</td></tr>
+          <tr><td><strong>muestreo</strong></td><td class="muted">—</td><td class="num" style="color:var(--accent); white-space:nowrap"><strong>top-p 0.9</strong></td><td>variedad humana, con coherencia</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="stack r" style="flex:.7">
+      <div class="stat"><div class="v">8.46<small>M</small></div><div class="l">parámetros (la línea base tenía 5.84M)</div></div>
+      <div class="stat hl"><div class="v">−0.8<small>%</small></div><div class="l">BPC entrenada solo con cuentos: 1.690, contra 1.703 de la línea base</div></div>
+    </div>
+  </div>
+  <div class="takeaway r">Combinar lo mejor de la arquitectura casi no ayuda. ¿Por qué? Las leyes de escalamiento lo explican.</div>
+</section>
+
 <!-- 8 · Leyes de escalamiento -->
 <section class="slide">
   <div class="kicker">Leyes de escalamiento</div>

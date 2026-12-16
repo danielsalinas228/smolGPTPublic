@@ -123,7 +123,26 @@ La perplejidad por token **no se puede comparar entre tokenizadores**. Por eso m
 
 ---
 
-## 8. Leyes de escalamiento: el problema son los datos
+## 8. La configuración elegida
+
+Lo mejor de cada experimento, combinado. Es la arquitectura de todos los modelos que siguen.
+
+| | línea base | elegida | por qué |
+|---|---|---|---|
+| capas | 6 | **8** | la profundidad fue lo que más ayudó (Experimento 1) |
+| cabezas | 8 | 8 | la mejora se satura en ~8 (Experimento 1) |
+| ancho | 256 | 256 | sin cambios |
+| contexto | 256 | 256 | 64 daba un poco mejor, pero con más datos el modelo podrá usar más contexto, y el playground necesita recordar el prompt |
+| vocabulario | 4096 | **8192** | el menor BPC (Experimento 3) |
+| parámetros | 5.84M | **8.46M** | |
+| muestreo | | **top-p 0.9** | la variedad del texto humano sin perder coherencia (Experimento 2) |
+
+Entrenada solo con los cuentos (`stories_only`), llega a **1.690 BPC**, contra 1.703 de la línea base: apenas **−0.8%**.
+Combinar lo mejor de la arquitectura casi no ayuda. ¿Por qué? Las leyes de escalamiento lo explican.
+
+---
+
+## 9. Leyes de escalamiento: el problema son los datos
 
 - Cómputo de entrenamiento: **C ≈ 6·N·D** (N = parámetros, D = tokens).
 - Chinchilla: lo óptimo son **~20 tokens por parámetro**.
@@ -135,7 +154,7 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 
 ---
 
-## 9. Más datos: preentrenamiento con libros (sección 11)
+## 10. Más datos: preentrenamiento con libros (sección 11)
 
 | modelo | BPC en cuentos | BPC en libros |
 |---|---|---|
@@ -150,7 +169,7 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 
 ---
 
-## 10. Experimento 4: un GPT moderno
+## 11. Experimento 4: un GPT moderno
 
 | variante (5.8M de parámetros) | perplejidad | contra GPT-2 |
 |---|---|---|
@@ -168,7 +187,7 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 
 ---
 
-## 11. Aún más datos y el modelo óptimo de Chinchilla (secciones 13–14)
+## 12. Aún más datos y el modelo óptimo de Chinchilla (secciones 13–14)
 
 | modelo | parámetros | tokens de entrenamiento | BPC en cuentos | BPC en libros |
 |---|---|---|---|---|
@@ -183,7 +202,7 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 
 ---
 
-## 12. El recorrido completo
+## 13. El recorrido completo
 
 ![Todos los modelos](../results/journey.png)
 ![Qué importó](../results/what_mattered.png)
@@ -199,7 +218,7 @@ Los BPC de los cuentos bajaron **18.3%** en total (de 1.690 a 1.381):
 
 ---
 
-## 13. El modelo escribiendo
+## 14. El modelo escribiendo
 
 Mejor modelo (`chinchilla`, temperatura 0.8, top-p 0.9). La semilla fue elegida a mano entre 6 y 8 intentos.
 
@@ -222,7 +241,7 @@ Mismo comienzo, distinto muestreo:
 
 ---
 
-## 14. Conclusiones principales
+## 15. Conclusiones principales
 
 1. **Primero mide el ruido.** Con ~0.4% de ruido entre semillas, una diferencia menor a ~1% no significa nada.
 2. **Compara en bits por carácter**, no en perplejidad por token.
@@ -234,7 +253,7 @@ Mismo comienzo, distinto muestreo:
 
 ---
 
-## 15. Limitaciones y trabajo futuro
+## 16. Limitaciones y trabajo futuro
 
 - La coherencia en textos largos sigue siendo débil: 17M de parámetros es un modelo muy pequeño.
 - Solo hay métricas automáticas (BPC, distinct-n). Falta una evaluación humana.
