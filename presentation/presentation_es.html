@@ -428,7 +428,10 @@ blockquote .cut { color: var(--ink-3); }
     <div class="stat hl"><div class="v">−9.1<small>%</small></div><div class="l">BPC en los cuentos, por agregar ~200 libros</div></div>
     <div class="stat"><div class="v">−0.8<small>%</small></div><div class="l">lo que logró combinar lo mejor de la arquitectura</div></div>
   </div>
-  <div class="fig grow r"><img src="../results/final_models.png" alt="Comparación de los tres modelos: solo cuentos, entrenado con libros y cuentos, y con una segunda pasada suave"></div>
+  <div class="r" style="margin-top:34px">
+    <blockquote style="font-size:25px"><span class="cut">…había un viento fresco</span> y esplendoroso. Era la tarde que Julia la despertó. Julia le había parecido muy interesada. El inglés les esperaba siempre; su impaciencia por su fatigada muerte era de una conmoción tan terrible. El coronel se hallaba en la sala…</blockquote>
+    <p class="muted" style="font-size:16px; margin:8px 0 0 32px">Mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla.</p>
+  </div>
   <div class="next r">Con más datos, ¿vale la pena modernizar la arquitectura?</div>
 </section>
 
@@ -453,7 +456,10 @@ blockquote .cut { color: var(--ink-3); }
         <li>Pero RoPE <strong>no extrapola</strong> más allá de la longitud con que se entrenó.</li>
       </ul>
     </div>
-    <div class="fig r" style="flex:1.25"><img src="../results/modern_ablation.png" alt="Ablación de RoPE, RMSNorm y SwiGLU"></div>
+    <div class="r" style="flex:1.1; align-self:center">
+    <blockquote style="font-size:25px"><span class="cut">…había un viento fresco</span> y esplendoroso. Era la tarde que se la movían muy tarde y pasaba en la pizarra de la mesita; con su júbilo, pasaba a la luna, hasta que la madre estaba loca y gozaba de sus caprichos…</blockquote>
+    <p class="muted" style="font-size:16px; margin:8px 0 0 32px">Mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla.</p>
+  </div>
   </div>
   <div class="next r">La arquitectura dio ~3%; los libros, ~9%. Sigamos agregando datos.</div>
 </section>
@@ -477,12 +483,16 @@ blockquote .cut { color: var(--ink-3); }
       <li>Chinchilla pide ~20 tokens por parámetro, sin tanta repetición.</li>
     </ul>
   </div>
+  <div class="r" style="margin-top:26px">
+    <blockquote style="font-size:23px"><span class="cut">…había un viento fresco</span> con olas y licores a las que olía. No había nada de agradable en el tema; de día, estaba sentado junto a la cama. Al despertar, se asomó a la ventana y abrió. Cuando penetró por la habitación le detuvo por un momento…</blockquote>
+    <p class="muted" style="font-size:16px; margin:8px 0 0 32px">Mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla.</p>
+  </div>
   <div class="next r">Con el mismo cómputo, ¿era mejor un modelo más grande que repita menos?</div>
 </section>
 
 <!-- 11 · Chinchilla -->
 <section class="slide">
-  <div class="kicker"><span class="part">Parte 3 ·</span> El mismo cómputo, dos maneras de gastarlo</div>
+  <div class="kicker"><span class="part">Parte 3 ·</span> El mismo cómputo (~3.5·10¹⁶ FLOPs), dos maneras de gastarlo</div>
   <h2>Un modelo 2× más grande con datos nuevos le gana a repetir datos</h2>
   <div class="row grow">
     <div class="stack r" style="flex:.8">
@@ -492,13 +502,16 @@ blockquote .cut { color: var(--ink-3); }
         <p>BPC en cuentos: <span class="num">1.424</span></p>
       </div>
       <div class="card" style="border-color:var(--accent)">
-        <span class="pill">+ Wikipedia · Chinchilla</span>
+        <span class="pill">+ 67 mil artículos de Wikipedia · Chinchilla</span>
         <h3 style="margin-top:12px">17.3M parámetros · 212M tokens × 1.6 pasadas</h3>
         <p>BPC en cuentos: <span class="num"><strong>1.381</strong></span> <span class="delta-good">(−3.0%)</span></p>
       </div>
-      <p>Datos nuevos: <strong>67 mil artículos de Wikipedia</strong>. Mismo cómputo, <strong>~3.5·10¹⁶ FLOPs</strong>: gana el modelo más grande, como predice Chinchilla.</p>
     </div>
     <div class="fig r"><img src="../results/compute_curves.png" alt="Curvas de pérdida contra cómputo"></div>
+  </div>
+  <div class="r" style="margin-top:20px">
+    <blockquote style="font-size:22px"><span class="cut">…había un viento fresco</span> con luz, y el sol se había consumido. Se había propuesto poner en movimiento unas cuantas luces y otras tantas torres, y ya muy pronto se había juntado con su irradiante cielo blanco…</blockquote>
+    <p class="muted" style="font-size:16px; margin:8px 0 0 32px">Mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla.</p>
   </div>
   <div class="next r">¿Cuánto mejoró todo junto?</div>
 </section>

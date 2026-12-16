@@ -172,6 +172,12 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 - **−9.1% de BPC en los cuentos**: la mayor mejora de todo el proyecto.
 - El mejor cambio de arquitectura medido hasta ese punto daba ~1%.
 
+Así escribe el modelo con libros + cuentos (mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla):
+
+> *…había un viento fresco* y esplendoroso. Era la tarde que Julia la despertó. Julia le había parecido muy interesada. El inglés les esperaba siempre; su
+> impaciencia por su fatigada muerte era de una conmoción tan terrible. El coronel se hallaba en la sala…
+
+
 ---
 
 ## 11. Experimento 4: un GPT moderno
@@ -190,6 +196,12 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 - Con RoPE y el corpus grande, **un contexto de 1024 tokens por fin rinde**: 1.494 BPC, contra 1.536 de `finetuned`.
 - RoPE **no extrapola**: el modelo entrenado con 256 tokens se rompe más allá de esa posición.
 
+Así escribe el modelo moderno, contexto 1024 (mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla):
+
+> *…había un viento fresco* y esplendoroso. Era la tarde que se la movían muy tarde y pasaba en la pizarra de la mesita; con su júbilo,
+> pasaba a la luna, hasta que la madre estaba loca y gozaba de sus caprichos…
+
+
 ---
 
 ## 12. Aún más datos y el modelo óptimo de Chinchilla (secciones 13–14)
@@ -204,6 +216,17 @@ Conclusión: **necesitamos más texto**, no un modelo más grande.
 - Las dos opciones usan **el mismo cómputo**, ~3.5·10¹⁶ FLOPs.
 - Chinchilla propone un modelo **2× más grande**, entrenado con datos casi todos nuevos en lugar de repetir 8 veces los mismos.
 - Gana por **3.0%** en los cuentos, como predice la ley, aun a una escala 1000 veces menor que donde se midió.
+
+Así escribe el modelo con Gutenberg y EPUB (mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla):
+
+> *…había un viento fresco* con olas y licores a las que olía. No había nada de agradable en el tema; de día, estaba sentado junto a la
+> cama. Al despertar, se asomó a la ventana y abrió. Cuando penetró por la habitación le detuvo por un momento…
+
+Así escribe el modelo de Chinchilla, con Wikipedia (mismo comienzo y ajustes que en la configuración elegida: top-p 0.9, sin elegir semilla):
+
+> *…había un viento fresco* con luz, y el sol se había consumido. Se había propuesto poner en movimiento unas cuantas luces y otras tantas
+> torres, y ya muy pronto se había juntado con su irradiante cielo blanco…
+
 
 ---
 
